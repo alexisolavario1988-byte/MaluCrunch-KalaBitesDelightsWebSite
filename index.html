@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover MaluCrunch Churros and KalaBites Delights — freshly made treats and refreshing desserts.">
+  <title>MaluCrunch Churros | KalaBites Delights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MaluCrunch Churros and KalaBites Delights home">
+      <span class="brand-mark">K</span>
+      <span><strong>KalaBites</strong><small>DELIGHTS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#story">The Story</a>
+      <a href="#products">All Products</a>
+      <a href="#beverages">Beverages</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+      <button class="cart-button" id="openCart" aria-label="Open shopping cart">Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE JOY IN EVERY BITE</p>
+        <h1>MaluCrunch Churros<br><em>&amp; KalaBites Delights</em></h1>
+        <p class="hero-description">Crispy, comforting, and made to share. Discover our special treats and sweet little delights.</p>
+        <div class="hero-buttons">
+          <a class="button button-dark" href="#products">Explore Products</a>
+          <a class="text-link" href="#story">Our story <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/malunggay-churros.jpg" alt="Malunggay churros served with chocolate dip">
+        <span class="photo-note">Made with care<br>served with joy</span>
+      </div>
+      <div class="hero-stamp">FRESH<br>· MADE ·<br>WITH LOVE</div>
+    </section>
+
+    <section class="story-section section-wrap" id="story">
+      <div class="section-kicker">A STORY BEHIND EVERY BITE</div>
+      <div class="story-grid">
+        <h2>Small treats.<br><em>Big delight.</em></h2>
+        <div class="story-copy">
+          <p>MaluCrunch Churros and KalaBites Delights bring together creativity, local inspiration, and the simple happiness of sharing food. Each treat is made to offer something enjoyable, memorable, and a little different.</p>
+          <p>From our flavorful Malunggay Churros and playful Kalabasa Pastillas to our creamy Coffee Jelly and refreshing Buko Pandan Jelly, every product celebrates the joy of homemade-style treats.</p>
+          <p class="story-note"><strong>How we make our treats</strong><br>We prepare the ingredients, mix and shape each recipe, cook or chill the treats as needed, then carefully portion and serve them fresh. Our goal is simple: delicious treats made with attention and care.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section section-wrap" id="products">
+      <div class="section-heading">
+        <div><div class="section-kicker">FIND YOUR FAVORITE</div><h2>All <em>Products</em></h2></div>
+        <p>Explore our sweet and savory<br>little creations.</p>
+      </div>
+      <div class="product-grid" id="allProductGrid"></div>
+    </section>
+
+    <section class="beverages-section" id="beverages">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">A SWEET, COOL MOMENT</div><h2>Jellies &amp; <em>Delights</em></h2></div>
+          <p>Chilled favorites for a<br>refreshing treat.</p>
+        </div>
+        <div class="product-grid beverage-grid" id="beverageGrid"></div>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <p class="eyebrow">MADE FOR YOUR HAPPY MOMENTS</p>
+      <h2>Good food is better<br><em>when shared.</em></h2>
+      <a class="button button-light" href="#products">Find your favorite</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">K</span><span><strong>KalaBites</strong><small>DELIGHTS</small></span></a>
+    <p> M aluCrunch Churros &amp; KalaBites Delights</p>
+    <small>© <span id="year"></span> MaluCrunch Churros and KalaBites Delights</small>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-heading"><div><p class="section-kicker">YOUR PICKS</p><h2>Your Cart</h2></div><button class="close-button" id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Your cart is waiting for something delicious.</p></div>
+    <div class="cart-bottom">
+      <div class="cart-total"><span>Subtotal</span><strong id="cartSubtotal">₱0.00</strong></div>
+      <button class="button button-dark full-button" id="checkoutButton">Proceed to Checkout</button>
+      <small class="fine-print">Front-end demo only. Orders are not sent or paid online.</small>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="close-button modal-close" id="closeCheckout" aria-label="Close checkout">×</button>
+      <p class="section-kicker">ALMOST THERE</p><h2 id="checkoutTitle">Checkout</h2>
+      <p class="modal-intro">Enter your details to prepare an order summary.</p>
+      <form id="checkoutForm">
+        <label>Full name<input name="customer" required placeholder="Your name"></label>
+        <label>Contact number<input name="contact" required type="tel" placeholder="09XX XXX XXXX"></label>
+        <label>Order notes<textarea name="notes" rows="2" placeholder="Optional notes"></textarea></label>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <button class="button button-dark full-button" type="submit">Place Demo Order</button>
+      </form>
+      <p class="fine-print">Demo checkout: this website has no payment gateway or order server.</p>
+      <div id="orderMessage" class="order-message" role="status"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
